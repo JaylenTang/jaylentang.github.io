@@ -15,17 +15,16 @@ redirect_from:
     <div class="v2-about__heading">
       <h1 id="v2-name">Jialin <em>(Jaylen)</em> Tang</h1>
       <p class="v2-subtitle">
-        Ph.D. Student in Computational Science
-        <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Irvine, CA</span>
+        <strong><i class="fas fa-microchip" aria-hidden="true"></i> AI Researcher</strong>
+        <span>Ph.D. Student at UC Irvine</span>
       </p>
     </div>
     <figure class="v2-about__media">
       <img class="v2-profile-photo" src="/images/profile-photo-2026.jpg?v={{ site.asset_version }}" width="460" height="460" alt="Jialin Tang">
     </figure>
     <div class="v2-about__copy">
-      <p>At the University of California, Irvine, I am advised by <a href="https://ecsicl.github.io/team/">Prof. Yu Bai</a> and co-advised by <a href="https://aicps.eng.uci.edu/people-2/">Prof. Mohammad Abdullah Al Faruque</a> and <a href="https://smile.sdsu.edu/biography.html">Prof. Junfei Xie</a>.
-      I received my M.S. in Computer Science from California State University, Fullerton in 2026.</p>
-      <p>My research interests include <strong>deep learning</strong>, <strong>image processing</strong>, <strong>large vision-language models</strong>, and <strong>diffusion models</strong>.</p>
+      <p>My research in <strong>computer vision</strong> and <strong>multimodal AI</strong> spans hyperspectral image classification, video understanding, and virtual staining. I am particularly interested in <strong>vision-language models</strong> and <strong>diffusion models</strong>.</p>
+      <p>I am pursuing a Ph.D. in Computational Science at the University of California, Irvine, advised by <a href="https://ecsicl.github.io/team/">Prof. Yu Bai</a> and co-advised by <a href="https://aicps.eng.uci.edu/people-2/">Prof. Mohammad Abdullah Al Faruque</a> and <a href="https://smile.sdsu.edu/biography.html">Prof. Junfei Xie</a>. I received my M.S. in Computer Science from California State University, Fullerton in 2026.</p>
       <nav class="v2-profile-links" aria-label="Profile links">
         <span class="v2-email">
           <button type="button" data-v2-email aria-label="Reveal email address" title="Reveal email address"><i class="fas fa-envelope" aria-hidden="true"></i>Email</button>

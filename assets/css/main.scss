@@ -939,9 +939,14 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 }
 
 .homepage-v2 .v2-home {
+  --v2-signal: #71e2da;
   position: relative;
   padding-top: 44px;
   counter-reset: section;
+}
+
+html[data-theme="light"] .homepage-v2 .v2-home {
+  --v2-signal: #007673;
 }
 
 .homepage-v2 .v2-page-main {
@@ -990,10 +995,13 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 .homepage-v2 .v2-about h1 {
   margin: 0;
   color: var(--v2-text);
-  font: 400 57px/1.12 var(--v2-display);
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1.1;
 }
 
 .homepage-v2 .v2-about h1 em {
+  font: italic 400 1.06em/1.1 var(--v2-display);
   color: var(--v2-link);
 }
 
@@ -1002,23 +1010,24 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
   flex-wrap: wrap;
   align-items: center;
   text-wrap: balance;
-  gap: 6px 18px;
-  margin: 12px 0 0;
-  font-size: 17px;
+  gap: 6px 14px;
+  margin: 16px 0 0;
+  font-size: 21px;
   font-weight: 500;
 }
 
-.homepage-v2 .v2-subtitle span {
-  padding-left: 18px;
-  border-left: 1px solid var(--v2-border);
-  color: var(--v2-muted);
-  font-size: 15px;
-  font-weight: 400;
+.homepage-v2 .v2-subtitle strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--v2-signal);
+  font-weight: 600;
 }
 
-.homepage-v2 .v2-subtitle i {
-  margin-right: 4px;
-  font-size: 0.9em;
+.homepage-v2 .v2-subtitle span::before {
+  content: "\00b7";
+  padding-right: 14px;
+  color: var(--v2-muted);
 }
 
 .homepage-v2 .v2-about__copy {
@@ -1040,14 +1049,35 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 }
 
 .homepage-v2 .v2-about__media {
-  display: grid;
-  grid-template: 100% / 100%;
-  place-items: center;
+  justify-self: center;
   position: relative;
   grid-area: 1 / 2 / 3 / 3;
-  width: 100%;
-  aspect-ratio: 1;
+  width: 72%;
+  aspect-ratio: 72 / 85;
   margin: 0;
+}
+
+.homepage-v2 .v2-about__media::before,
+.homepage-v2 .v2-about__media::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  pointer-events: none;
+}
+
+.homepage-v2 .v2-about__media::before {
+  top: -11px;
+  left: -11px;
+  border-top: 2px solid var(--v2-signal);
+  border-left: 2px solid var(--v2-signal);
+}
+
+.homepage-v2 .v2-about__media::after {
+  right: -11px;
+  bottom: -11px;
+  border-right: 2px solid var(--v2-link);
+  border-bottom: 2px solid var(--v2-link);
 }
 
 .homepage-v2 .v2-motion {
@@ -1071,12 +1101,12 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 }
 
 .homepage-v2 .v2-profile-photo {
-  position: relative;
-  width: 72%;
-  height: 85%;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   margin: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   box-shadow: 0 0 0 5px var(--v2-bg), 0 10px 40px rgba(34, 16, 82, 0.13);
 }
 
@@ -1988,9 +2018,8 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
     gap: 2px 17px;
   }
 
-  .homepage-v2 .v2-subtitle span {
-    border: 0;
-    padding-left: 0;
+  .homepage-v2 .v2-subtitle {
+    font-size: 19px;
   }
 }
 
@@ -1999,8 +2028,8 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
     font-size: 42px;
   }
 
-  .homepage-v2 .v2-subtitle span {
-    flex-basis: 100%;
+  .homepage-v2 .v2-subtitle {
+    font-size: 17px;
   }
 
   .homepage-v2.cv-v2 .cv-v2-grid {
@@ -2185,11 +2214,6 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
     margin-bottom: 16px;
   }
 
-  .homepage-v2 .v2-profile-photo {
-    width: 100%;
-    height: 100%;
-  }
-
   .homepage-v2 .v2-about__heading {
     text-align: center;
   }
@@ -2199,15 +2223,18 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
   }
 
   .homepage-v2 .v2-subtitle {
-    display: block;
-    margin-top: 8px;
-    font-size: 16px;
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 18px;
   }
 
   .homepage-v2 .v2-subtitle span {
-    display: block;
-    margin-top: 3px;
-    font-size: 14px;
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+
+  .homepage-v2 .v2-subtitle span::before {
+    display: none;
   }
 
   .homepage-v2 .v2-about__copy {
@@ -2317,7 +2344,7 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 
 @media (max-width: 374px) {
   .homepage-v2 .v2-about h1 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .homepage-v2 .v2-section-heading h2 {
