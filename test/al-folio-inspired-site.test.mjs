@@ -169,7 +169,14 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(newsArchive, "older news should be collapsed in a native disclosure by default");
     const recentNews = newsSection.slice(0, newsSection.indexOf('<details class="v2-news-archive">'));
     assert.equal((recentNews.match(/class="v2-news-item"/g) || []).length, 5);
-    assert.equal((newsArchive.match(/class="v2-news-item"/g) || []).length, 7);
+    assert.equal((newsArchive.match(/class="v2-news-item"/g) || []).length, 8);
+    const reviewerList = "https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang";
+    const reviewerLetter = "files/NeurIPS_2026_Reviewer_Letter_Jialin_Tang.pdf";
+    const firstNews = recentNews.split("</article>")[0];
+    assert.match(firstNews, /datetime="2026-11-17"/);
+    assert.ok(firstNews.includes(`Served as a Main Reviewer for <a href="${reviewerList}">NeurIPS 2026</a>.`));
+    assert.ok(firstNews.includes(`href="/${reviewerLetter}">Reviewer letter (PDF)</a>`));
+    assert.ok(existsSync(join(destination, reviewerLetter)), "reviewer letter should be published");
     assert.match(recentNews, /datetime="2026-11-08"[\s\S]*?Invited to serve as a reviewer for[\s\S]*?IEEE Internet of Things Magazine/);
     assert.match(recentNews, /datetime="2026-10-16"/);
     assert.match(newsArchive, /datetime="2026-05-15"/);
@@ -182,7 +189,7 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(cvServices, "CV Service should render");
     for (const section of [services, cvServices]) {
       assert.ok(
-        section.includes('href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>'),
+        section.includes(`href="${reviewerList}">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>`),
         "NeurIPS service should point to Jialin Tang in the official main reviewer list",
       );
       const reviewers = [...section.matchAll(/<li>(Reviewer for [\s\S]*?)<\/li>/g)]
