@@ -101,15 +101,24 @@ test("V2 uses the shared header and approved profile", () => {
   );
   assertMatches(page, /Jialin \(Jaylen\) Tang/, "homepage should render the approved name");
   assertMatches(
-    page,
+    header,
     /name-calligraphy-transparent\.png/,
-    "homepage should render the approved calligraphy asset",
+    "the home header should show the calligraphic signature",
   );
   assertMatches(
     page,
     /profile-photo-2026\.jpg/,
     "homepage should render the approved profile photo",
   );
+});
+
+test("homepage keeps the theme switch outside the menu and links to all papers", () => {
+  const header = read("_includes/v2-header.html");
+  const home = read("_pages/home-v2.md");
+  assert.match(header, /<\/nav>\s*{% include theme-toggle\.html %}/);
+  assert.match(home, /id="research"[\s\S]*?href="\/publications\/"[^>]*>View all/);
+  assert.match(home, /id="v2-services"/);
+  assert.match(home, /<button[^>]*data-v2-email[^>]*aria-label="Reveal email address"/);
 });
 
 test("homepage profile links pair labels with recognizable icons", () => {

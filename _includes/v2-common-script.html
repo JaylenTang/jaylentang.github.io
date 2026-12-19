@@ -17,10 +17,17 @@
       });
 
       navigation.addEventListener("click", function (event) {
-        var link = event.target.closest("a");
-        var href = link && link.getAttribute("href");
-        if (href && href.charAt(0) === "#") setMenuOpen(false);
+        if (event.target.closest("a")) setMenuOpen(false);
       });
+
+      function dismissMenu(event) {
+        if (menuButton.getAttribute("aria-expanded") === "true" &&
+            !menuButton.contains(event.target) && !navigation.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      }
+      document.addEventListener("click", dismissMenu);
+      document.addEventListener("focusin", dismissMenu);
     }
 
     document.addEventListener("keydown", function (event) {

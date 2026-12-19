@@ -2,6 +2,10 @@
   <div class="v2-header__inner">
     {% if page.url != "/" %}
       <a class="v2-brand" href="/">Jialin (Jaylen) Tang</a>
+    {% else %}
+      <a class="v2-signature" href="#about" aria-label="Jialin Tang, back to top">
+        <img class="v2-calligraphy" src="/images/name-calligraphy-transparent.png?v={{ site.asset_version }}" width="2508" height="627" alt="汤家麟">
+      </a>
     {% endif %}
     <button class="v2-menu-toggle" type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation">
       <i class="fas fa-bars" aria-hidden="true"></i>
@@ -10,7 +14,7 @@
       <a href="{% if page.url == "/" %}#about{% else %}/#about{% endif %}"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a>
       <a href="/publications/"{% if page.url == "/publications/" %} aria-current="page"{% endif %}>Publications</a>
       <a href="/cv/"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>CV</a>
-      {% include theme-toggle.html %}
     </nav>
+    {% include theme-toggle.html %}
   </div>
 </header>

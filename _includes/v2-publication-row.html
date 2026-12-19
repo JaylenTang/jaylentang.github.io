@@ -25,6 +25,8 @@
       <em>{{ publication.venue_name | escape }}</em>{% if publication.location %}, {{ publication.location | escape }}{% endif %}, {{ publication.publication_year | escape }}{% if publication.volume %}, vol. {{ publication.volume | escape }}{% endif %}{% if publication.pages %}, pp. {{ publication.pages | escape | replace: "-", "&ndash;" }}{% endif %}
     </p>
 
+    {% if publication.summary %}<p class="v2-publication__summary">{{ publication.summary | escape }}</p>{% endif %}
+
     <div class="v2-publication__actions">
       {% if publication.paperurl %}
         <a href="{{ publication.paperurl | escape }}">Paper</a>
@@ -51,7 +53,5 @@
         <button type="button" disabled title="BibTeX not available yet">Bib</button>
       {% endif %}
     </div>
-
   </div>
-  {% if publication.summary %}<p class="v2-publication__summary">{{ publication.summary | escape }}</p>{% endif %}
 </article>

@@ -13,45 +13,45 @@ redirect_from:
 <main class="v2-main">
   <section id="about" class="v2-section v2-about" aria-labelledby="v2-name">
     <div class="v2-about__heading">
-      <h1 id="v2-name"><strong>Jialin</strong> (Jaylen) Tang</h1>
-      <img class="v2-calligraphy" src="/images/name-calligraphy-transparent.png?v={{ site.asset_version }}" width="2508" height="627" alt="">
-      <p class="v2-subtitle">Ph.D. Student at UC Irvine</p>
+      <h1 id="v2-name">Jialin <em>(Jaylen)</em> Tang</h1>
+      <p class="v2-subtitle">
+        Ph.D. Student in Computational Science
+        <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Irvine, CA</span>
+      </p>
     </div>
-
-    <div class="v2-about__grid">
-      <div class="v2-about__copy">
-        <p>I am a Ph.D. student in Computational Science at the University of California, Irvine.
-        I am advised by <a href="https://ecsicl.github.io/team/">Prof. Yu Bai</a> and co-advised by <a href="https://aicps.eng.uci.edu/people-2/">Prof. Mohammad Abdullah Al Faruque</a> and <a href="https://smile.sdsu.edu/biography.html">Prof. Junfei Xie</a>.
-        Before that, I received my M.S. degree in Computer Science from California State University, Fullerton in 2026.</p>
-        <p>My research interests include <strong>deep learning, image processing, Vision Large Language Models and diffusion</strong>.</p>
-
-        <ul class="v2-profile-meta" aria-label="Profile details">
-          <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Irvine, CA, USA</span></li>
-        </ul>
-
-        <p class="v2-email"><strong>Email:</strong> <span id="v2-email">protected</span> <button type="button" data-v2-email>reveal</button></p>
-
-        <nav class="v2-profile-links" aria-label="Profile links">
-          <a href="https://scholar.google.com/citations?user=tOytfmwAAAAJ&amp;hl=en"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>
-          <a href="https://www.linkedin.com/in/jtang0516/"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
-          <a href="https://github.com/jaylentang"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-          <a href="/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span></a>
-        </nav>
+    <figure class="v2-about__media">
+      <div class="v2-contours" aria-hidden="true">
+        {% for line in (1..16) %}<span style="--line: {{ line }}"></span>{% endfor %}
       </div>
-
-      <figure class="v2-about__media">
-        <img class="v2-profile-photo" src="/images/profile-photo-2026.jpg?v={{ site.asset_version }}" width="460" height="460" alt="Jialin Tang">
-      </figure>
+      <img class="v2-profile-photo" src="/images/profile-photo-2026.jpg?v={{ site.asset_version }}" width="460" height="460" alt="Jialin Tang">
+    </figure>
+    <div class="v2-about__copy">
+      <p>At the University of California, Irvine, I am advised by <a href="https://ecsicl.github.io/team/">Prof. Yu Bai</a> and co-advised by <a href="https://aicps.eng.uci.edu/people-2/">Prof. Mohammad Abdullah Al Faruque</a> and <a href="https://smile.sdsu.edu/biography.html">Prof. Junfei Xie</a>.
+      I received my M.S. in Computer Science from California State University, Fullerton in 2026.</p>
+      <p>My research interests include <strong>deep learning</strong>, <strong>image processing</strong>, <strong>large vision-language models</strong>, and <strong>diffusion models</strong>.</p>
+      <nav class="v2-profile-links" aria-label="Profile links">
+        <span class="v2-email">
+          <button type="button" data-v2-email aria-label="Reveal email address" title="Reveal email address"><i class="fas fa-envelope" aria-hidden="true"></i>Email</button>
+          <span id="v2-email" aria-live="polite"></span>
+        </span>
+        <a href="https://scholar.google.com/citations?user=tOytfmwAAAAJ&amp;hl=en"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>
+        <a href="https://github.com/jaylentang"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+        <a href="https://www.linkedin.com/in/jtang0516/"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+        <a href="/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span></a>
+      </nav>
     </div>
   </section>
 
-  <section class="v2-section v2-news" aria-labelledby="v2-news-title">
+  <section class="v2-section v2-news" id="news" aria-labelledby="v2-news-title">
     <h2 id="v2-news-title">News</h2>
     {% include v2-news-list.html news=site.data.news %}
   </section>
 
   <section id="research" class="v2-section v2-publications" aria-labelledby="v2-publications-title">
-    <h2 id="v2-publications-title">Selected Publications</h2>
+    <div class="v2-section-heading">
+      <h2 id="v2-publications-title">Selected Publications</h2>
+      <a href="/publications/" aria-label="View all publications">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
 
     {% assign selected_publications = site.publications | where: "selected", true | sort: "sort_order" %}
     {% for publication in selected_publications %}
@@ -66,7 +66,7 @@ redirect_from:
     {% endfor %}
   </section>
 
-  <section class="v2-section v2-services" aria-labelledby="v2-services-title">
+  <section class="v2-section v2-services" id="v2-services" aria-labelledby="v2-services-title">
     <h2 id="v2-services-title">Services</h2>
     <h3>Invited Reviewer</h3>
     <ul>

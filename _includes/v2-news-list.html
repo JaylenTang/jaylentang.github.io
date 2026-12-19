@@ -6,7 +6,7 @@
 </div>
 {% if news.size > 5 %}
 <details class="v2-news-archive">
-  <summary>Earlier News <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+  <summary><span>Earlier News</span><span>Show less</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
   <div class="v2-news-list" role="list">
     {% for item in news offset:5 %}
       {% include v2-news-item.html item=item %}
