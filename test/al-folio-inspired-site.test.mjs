@@ -181,6 +181,10 @@ test("rendered V2 routes separate preprints from published work", () => {
     const cvServices = cv.match(/<ul class="cv-v2-services">[\s\S]*?<\/ul>/)?.[0];
     assert.ok(cvServices, "CV Service should render");
     for (const section of [services, cvServices]) {
+      assert.ok(
+        section.includes('href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>'),
+        "NeurIPS service should point to Jialin Tang in the official main reviewer list",
+      );
       const reviewers = [...section.matchAll(/<li>(Reviewer for [\s\S]*?)<\/li>/g)]
         .map(([, row]) => row.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"));
       assert.deepEqual(reviewers, [
