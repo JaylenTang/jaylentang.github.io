@@ -1006,28 +1006,10 @@ html[data-theme="light"] .homepage-v2 .v2-home {
 }
 
 .homepage-v2 .v2-subtitle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  text-wrap: balance;
-  gap: 6px 14px;
-  margin: 16px 0 0;
-  font-size: 21px;
+  margin: 12px 0 0;
+  color: var(--v2-prose);
+  font-size: 19px;
   font-weight: 500;
-}
-
-.homepage-v2 .v2-subtitle strong {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--v2-signal);
-  font-weight: 600;
-}
-
-.homepage-v2 .v2-subtitle span::before {
-  content: "\00b7";
-  padding-right: 14px;
-  color: var(--v2-muted);
 }
 
 .homepage-v2 .v2-about__copy {
@@ -2017,10 +1999,6 @@ html[data-theme="light"] .homepage-v2 .v2-home {
   .homepage-v2 .v2-profile-links {
     gap: 2px 17px;
   }
-
-  .homepage-v2 .v2-subtitle {
-    font-size: 19px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -2223,18 +2201,8 @@ html[data-theme="light"] .homepage-v2 .v2-home {
   }
 
   .homepage-v2 .v2-subtitle {
-    justify-content: center;
-    margin-top: 12px;
-    font-size: 18px;
-  }
-
-  .homepage-v2 .v2-subtitle span {
-    flex-basis: 100%;
+    margin-top: 8px;
     font-size: 16px;
-  }
-
-  .homepage-v2 .v2-subtitle span::before {
-    display: none;
   }
 
   .homepage-v2 .v2-about__copy {

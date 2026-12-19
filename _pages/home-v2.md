@@ -14,10 +14,7 @@ redirect_from:
   <section id="about" class="v2-section v2-about" aria-labelledby="v2-name">
     <div class="v2-about__heading">
       <h1 id="v2-name">Jialin <em>(Jaylen)</em> Tang</h1>
-      <p class="v2-subtitle">
-        <strong><i class="fas fa-microchip" aria-hidden="true"></i> AI Researcher</strong>
-        <span>Ph.D. Student at UC Irvine</span>
-      </p>
+      <p class="v2-subtitle">Ph.D. Student at UC Irvine</p>
     </div>
     <figure class="v2-about__media">
       <img class="v2-profile-photo" src="/images/profile-photo-2026.jpg?v={{ site.asset_version }}" width="460" height="460" alt="Jialin Tang">

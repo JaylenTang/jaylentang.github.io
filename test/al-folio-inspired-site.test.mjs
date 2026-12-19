@@ -168,7 +168,8 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(home.includes(spectralScript) && existsSync(join(destination, spectralScript)));
     assert.match(home, /<canvas[^>]+aria-hidden="true"/);
     const intro = home.match(/<section id="about"[\s\S]*?<\/section>/)?.[0];
-    assert.match(intro, /AI Researcher[\s\S]*Ph\.D\. Student at UC Irvine/);
+    assert.match(intro, /<p class="v2-subtitle">Ph\.D\. Student at UC Irvine<\/p>/);
+    assert.match(intro, /computer vision[\s\S]*multimodal AI/);
     assert.match(intro, /Computational Science/);
     assert.match(home, /<meta property="og:description" content="AI researcher and Ph\.D\. student in Computational Science at UC Irvine/);
     for (const page of [publications, cv]) assert.ok(!page.includes(spectralScript));
