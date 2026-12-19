@@ -187,10 +187,11 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.equal((newsArchive.match(/class="v2-news-item"/g) || []).length, 8);
     const reviewerList = "https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang";
     const reviewerLetter = "files/NeurIPS_2026_Reviewer_Letter_Jialin_Tang.pdf";
-    const firstNews = recentNews.split("</article>")[0];
-    assert.match(firstNews, /datetime="2026-11-17"/);
-    assert.ok(firstNews.includes(`<a href="${reviewerList}">NeurIPS 2026</a> issued a`));
-    assert.ok(firstNews.includes(`href="/${reviewerLetter}">letter (PDF)</a> confirming my service as a Main Reviewer.`));
+    const invitation = recentNews.split("</article>").find(item => item.includes(reviewerLetter));
+    assert.ok(invitation, "the NeurIPS invitation should be visible without expanding Earlier News");
+    assert.match(invitation, /<time datetime="2026-05">May 2026<\/time>/);
+    assert.ok(invitation.includes(`Invited to serve as a reviewer for <a href="${reviewerList}">NeurIPS 2026</a>.`));
+    assert.ok(invitation.includes(`href="/${reviewerLetter}">Reviewer letter (PDF)</a>`));
     assert.ok(existsSync(join(destination, reviewerLetter)), "reviewer letter should be published");
     assert.match(recentNews, /datetime="2026-11-08"[\s\S]*?Invited to serve as a reviewer for[\s\S]*?IEEE Internet of Things Magazine/);
     assert.match(recentNews, /datetime="2026-10-16"/);
