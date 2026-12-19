@@ -939,14 +939,9 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 }
 
 .homepage-v2 .v2-home {
-  --v2-signal: #71e2da;
   position: relative;
   padding-top: 44px;
   counter-reset: section;
-}
-
-html[data-theme="light"] .homepage-v2 .v2-home {
-  --v2-signal: #007673;
 }
 
 .homepage-v2 .v2-page-main {
@@ -1032,34 +1027,10 @@ html[data-theme="light"] .homepage-v2 .v2-home {
 
 .homepage-v2 .v2-about__media {
   justify-self: center;
-  position: relative;
   grid-area: 1 / 2 / 3 / 3;
   width: 72%;
   aspect-ratio: 72 / 85;
   margin: 0;
-}
-
-.homepage-v2 .v2-about__media::before,
-.homepage-v2 .v2-about__media::after {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  pointer-events: none;
-}
-
-.homepage-v2 .v2-about__media::before {
-  top: -11px;
-  left: -11px;
-  border-top: 2px solid var(--v2-signal);
-  border-left: 2px solid var(--v2-signal);
-}
-
-.homepage-v2 .v2-about__media::after {
-  right: -11px;
-  bottom: -11px;
-  border-right: 2px solid var(--v2-link);
-  border-bottom: 2px solid var(--v2-link);
 }
 
 .homepage-v2 .v2-motion {

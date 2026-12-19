@@ -189,8 +189,8 @@ test("rendered V2 routes separate preprints from published work", () => {
     const reviewerLetter = "files/NeurIPS_2026_Reviewer_Letter_Jialin_Tang.pdf";
     const firstNews = recentNews.split("</article>")[0];
     assert.match(firstNews, /datetime="2026-11-17"/);
-    assert.ok(firstNews.includes(`Served as a Main Reviewer for <a href="${reviewerList}">NeurIPS 2026</a>.`));
-    assert.ok(firstNews.includes(`href="/${reviewerLetter}">Reviewer letter (PDF)</a>`));
+    assert.ok(firstNews.includes(`<a href="${reviewerList}">NeurIPS 2026</a> issued a`));
+    assert.ok(firstNews.includes(`href="/${reviewerLetter}">letter (PDF)</a> confirming my service as a Main Reviewer.`));
     assert.ok(existsSync(join(destination, reviewerLetter)), "reviewer letter should be published");
     assert.match(recentNews, /datetime="2026-11-08"[\s\S]*?Invited to serve as a reviewer for[\s\S]*?IEEE Internet of Things Magazine/);
     assert.match(recentNews, /datetime="2026-10-16"/);
