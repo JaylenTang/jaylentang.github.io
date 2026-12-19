@@ -164,6 +164,16 @@ test("rendered V2 routes separate preprints from published work", () => {
     );
     const cv = readFileSync(join(destination, "cv", "index.html"), "utf8");
 
+    const spectralScript = "assets/js/home-spectra.js";
+    assert.ok(home.includes(spectralScript) && existsSync(join(destination, spectralScript)));
+    assert.match(home, /<canvas[^>]+aria-hidden="true"/);
+    for (const page of [publications, cv]) assert.ok(!page.includes(spectralScript));
+    const sectionOrder = [...home.matchAll(/<section [^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(sectionOrder, ["about", "research", "preprints", "news", "v2-services"]);
+    for (const anchor of ["about", "research", "news", "v2-services"]) {
+      assert.ok(home.includes(`href="#${anchor}"`));
+    }
+
     const newsSection = home.match(/<section class="v2-section v2-news"[\s\S]*?<\/section>/)?.[0];
     const newsArchive = newsSection?.match(/<details class="v2-news-archive">([\s\S]*?)<\/details>/)?.[1];
     assert.ok(newsArchive, "older news should be collapsed in a native disclosure by default");
@@ -205,6 +215,8 @@ test("rendered V2 routes separate preprints from published work", () => {
     const selectedSection = home.match(/<section id="research"[\s\S]*?<\/section>/)?.[0];
     const preprintsSection = home.match(/<section id="preprints"[\s\S]*?<\/section>/)?.[0];
     assert.ok(selectedSection, "selected publications should render separately");
+    assert.match(selectedSection, /<summary>\s*JSTARS.*2026/);
+    assert.doesNotMatch(publications, /class="v2-paper-details"/);
     assert.ok(preprintsSection, "preprints should render separately");
     assert.equal((selectedSection.match(/class="v2-publication"/g) || []).length, 3);
     assert.equal((preprintsSection.match(/class="v2-publication"/g) || []).length, 2);
@@ -248,7 +260,7 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.doesNotMatch(home, /class="v2-brand"/);
     assert.match(publications, /class="v2-brand" href="\/"/);
     assert.match(cv, /class="v2-brand" href="\/"/);
-    assert.match(home, /href="#about" aria-current="page">About<\/a>/);
+    assert.match(home, /href="#about" aria-current="location">About<\/a>/);
     assert.match(publications, /href="\/#about">About<\/a>/);
     assert.match(cv, /href="\/#about">About<\/a>/);
     assert.match(cv, /href="\/files\/Jialin_Tang_CV\.pdf"/);

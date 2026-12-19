@@ -230,7 +230,7 @@ test("V2 styles and interactions are scoped and accessible", () => {
 
   assertMatches(css, /\.homepage-v2\s*\{/);
   assertMatches(css, /\.homepage-v2\s*\{[^}]*padding:\s*0;/s);
-  assertMatches(css, /\.v2-profile-photo[^}]*border-radius:\s*50%/s);
+  assertMatches(css, /\.v2-profile-photo[^}]*object-fit:\s*cover;/s);
   assertMatches(css, /\.v2-publication\s*\{[^}]*grid-template-columns:/s);
   assertMatches(css, /@media \(max-width: 760px\)[\s\S]*\.v2-menu-toggle/);
   assertMatches(css, /@media \(prefers-reduced-motion: reduce\)/);

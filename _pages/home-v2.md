@@ -10,7 +10,7 @@ redirect_from:
 
 {% include v2-header.html %}
 
-<main class="v2-main">
+<main class="v2-main v2-home">
   <section id="about" class="v2-section v2-about" aria-labelledby="v2-name">
     <div class="v2-about__heading">
       <h1 id="v2-name">Jialin <em>(Jaylen)</em> Tang</h1>
@@ -20,9 +20,6 @@ redirect_from:
       </p>
     </div>
     <figure class="v2-about__media">
-      <div class="v2-contours" aria-hidden="true">
-        {% for line in (1..16) %}<span style="--line: {{ line }}"></span>{% endfor %}
-      </div>
       <img class="v2-profile-photo" src="/images/profile-photo-2026.jpg?v={{ site.asset_version }}" width="460" height="460" alt="Jialin Tang">
     </figure>
     <div class="v2-about__copy">
@@ -40,11 +37,9 @@ redirect_from:
         <a href="/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span></a>
       </nav>
     </div>
-  </section>
-
-  <section class="v2-section v2-news" id="news" aria-labelledby="v2-news-title">
-    <h2 id="v2-news-title">News</h2>
-    {% include v2-news-list.html news=site.data.news %}
+    <button class="v2-motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
+      <i class="fas fa-pause" aria-hidden="true"></i>
+    </button>
   </section>
 
   <section id="research" class="v2-section v2-publications" aria-labelledby="v2-publications-title">
@@ -53,28 +48,47 @@ redirect_from:
       <a href="/publications/" aria-label="View all publications">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    {% assign selected_publications = site.publications | where: "selected", true | sort: "sort_order" %}
-    {% for publication in selected_publications %}
-      {% include selected-publication.html publication=publication %}
-    {% endfor %}
+    <div>
+      {% assign selected_publications = site.publications | where: "selected", true | sort: "sort_order" %}
+      {% for publication in selected_publications %}
+        {% include selected-publication.html publication=publication %}
+      {% endfor %}
+    </div>
   </section>
 
   <section id="preprints" class="v2-section v2-publications" aria-labelledby="v2-preprints-title">
-    <h2 id="v2-preprints-title">Preprints</h2>
-    {% for preprint in site.data.preprints %}
-      {% include v2-publication-row.html publication=preprint heading_level="h3" %}
-    {% endfor %}
+    <div class="v2-section-heading">
+      <h2 id="v2-preprints-title">Preprints</h2>
+    </div>
+    <div>
+      {% for preprint in site.data.preprints %}
+        {% include v2-publication-row.html publication=preprint heading_level="h3" %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="v2-section v2-news" id="news" aria-labelledby="v2-news-title">
+    <div class="v2-section-heading">
+      <h2 id="v2-news-title">News</h2>
+    </div>
+    <div>
+      {% include v2-news-list.html news=site.data.news %}
+    </div>
   </section>
 
   <section class="v2-section v2-services" id="v2-services" aria-labelledby="v2-services-title">
-    <h2 id="v2-services-title">Services</h2>
-    <h3>Invited Reviewer</h3>
-    <ul>
-      <li>Reviewer for the <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>.</li>
-      <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em></a>.</li>
-      <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
-      <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
-    </ul>
+    <div class="v2-section-heading">
+      <h2 id="v2-services-title">Services</h2>
+    </div>
+    <div>
+      <h3>Invited Reviewer</h3>
+      <ul>
+        <li>Reviewer for the <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>.</li>
+        <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em></a>.</li>
+        <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
+        <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
+      </ul>
+    </div>
   </section>
 
   {% include v2-social.html %}

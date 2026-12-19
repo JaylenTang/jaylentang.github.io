@@ -26,6 +26,10 @@ layout: compress
 
   <body class="homepage-v2">
     {% include browser-upgrade.html %}
+    {% if page.url == "/" %}
+      <canvas id="home-spectra" aria-hidden="true"></canvas>
+      <script defer src="/assets/js/home-spectra.js?v={{ site.asset_version }}"></script>
+    {% endif %}
     {{ content }}
     {% include v2-common-script.html %}
     {% include scripts.html skip_main=true %}
