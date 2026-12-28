@@ -80,11 +80,11 @@ redirect_from:
       <h3>Peer Review</h3>
       <ul>
         <li>Reviewer for the <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>.</li>
+        <li>Reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.</li>
         <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em></a>.</li>
         <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
         <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
         <li>Reviewer for the <a href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024)</a>.</li>
-        <li>Assisted an invited reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.</li>
       </ul>
     </div>
   </section>

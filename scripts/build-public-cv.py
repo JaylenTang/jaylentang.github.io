@@ -172,15 +172,17 @@ CONFERENCE_PAPERS = [
 ]
 
 IIKI = "International Conference on Identification, Information, and Knowledge in the Internet of Things"
+TGRS_URL = "https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"
 SERVICE = {
     "Peer Review": [
         "Reviewer for the Conference on Neural Information Processing Systems "
         "(NeurIPS) 2026.",
+        f"Reviewer for <link href='{TGRS_URL}'>"
+        "<i>IEEE Transactions on Geoscience and Remote Sensing</i> (TGRS)</link>.",
         "Reviewer for IEEE Internet of Things Magazine.",
         "Reviewer for International Journal of Digital Earth (IJDE).",
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
         f"Reviewer for the {IIKI} (IIKI 2024).",
-        "Assisted an invited reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
     ],
 }
 
@@ -502,7 +504,11 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
         assert fragment in extracted_text, f"Required content missing: {fragment}"
 
     service_text = extracted_text.partition("SERVICE")[2]
-    expected = " ".join(" ".join([role, *items]) for role, items in SERVICE.items())
+    expected = " ".join(
+        Paragraph(item, STYLES["body"]).getPlainText()
+        for role, items in SERVICE.items()
+        for item in [role, *items]
+    )
     assert " ".join(service_text.split()) == expected, "Service list mismatch"
 
     links = {
@@ -513,6 +519,7 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
     assert not any(uri and uri.lower().startswith("tel:") for uri in links)
     required_links = {"mailto:jialit7@uci.edu", "https://jaylentang.github.io/"}
     assert required_links.issubset(links), "Required contact links are not active"
+    assert TGRS_URL in links, "TGRS journal link is not active"
     assert len(reader.pages) == 1, "Public CV must fit on one page"
 
     return len(reader.pages), extracted_text

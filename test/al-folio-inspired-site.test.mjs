@@ -215,14 +215,14 @@ test("rendered V2 routes separate preprints from published work", () => {
         .map(([, row]) => row.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"));
       assert.deepEqual(reviews, [
         "Reviewer for the Conference on Neural Information Processing Systems (NeurIPS) 2026.",
+        "Reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
         "Reviewer for IEEE Internet of Things Magazine.",
         "Reviewer for International Journal of Digital Earth (IJDE).",
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
         "Reviewer for the International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024).",
-        "Assisted an invited reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
       ]);
       assert.ok(section.includes('href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/"'));
-      assert.ok(section.includes('href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"'));
+      assert.ok(section.includes('Reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.'));
     }
 
     const selectedSection = home.match(/<section id="research"[\s\S]*?<\/section>/)?.[0];
