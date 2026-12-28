@@ -1,5 +1,5 @@
 {% assign news = include.news %}
-{% assign recent_count = 6 %}
+{% assign recent_count = 5 %}
 <div class="v2-news-list" role="list">
   {% for item in news limit:recent_count %}
     {% include v2-news-item.html item=item %}

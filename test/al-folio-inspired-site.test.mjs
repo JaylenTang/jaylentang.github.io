@@ -183,7 +183,7 @@ test("rendered V2 routes separate preprints from published work", () => {
     const newsArchive = newsSection?.match(/<details class="v2-news-archive">([\s\S]*?)<\/details>/)?.[1];
     assert.ok(newsArchive, "older news should be collapsed in a native disclosure by default");
     const recentNews = newsSection.slice(0, newsSection.indexOf('<details class="v2-news-archive">'));
-    assert.equal((recentNews.match(/class="v2-news-item"/g) || []).length, 6);
+    assert.equal((recentNews.match(/class="v2-news-item"/g) || []).length, 5);
     assert.equal((newsArchive.match(/class="v2-news-item"/g) || []).length, 8);
     const reviewerList = "https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang";
     const reviewerLetter = "files/NeurIPS_2026_Reviewer_Letter_Jialin_Tang.pdf";
@@ -195,12 +195,7 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(existsSync(join(destination, reviewerLetter)), "reviewer letter should be published");
     assert.match(recentNews, /datetime="2026-11-08"[\s\S]*?Invited to serve as a reviewer for[\s\S]*?IEEE Internet of Things Magazine/);
     assert.match(recentNews, /datetime="2026-10-16"/);
-    const iiki = "International Conference on Identification, Information, and Knowledge in the Internet of Things";
-    const iiki2026 = "https://www.lait.fe.uni-lj.si/IIKI/";
-    const sessionNews = recentNews.split("</article>").find(item => item.includes('datetime="2026-09-30"'));
-    assert.ok(sessionNews?.includes("Sep 30, 2026</time>"));
-    assert.match(sessionNews, /At the session chair(?:'|&rsquo;|\u2019)s request, I moderated a session at/);
-    assert.ok(sessionNews.includes(`<a href="${iiki2026}">IIKI 2026</a>.`));
+    assert.doesNotMatch(newsSection, /IIKI 2026|TGRS/);
     assert.match(newsArchive, /datetime="2026-05-15"/);
     assert.match(newsArchive, /datetime="2025-08-14"/);
     assert.match(newsArchive, /<summary>/);
@@ -210,24 +205,24 @@ test("rendered V2 routes separate preprints from published work", () => {
     const cvServices = cv.match(/<section [^>]*aria-labelledby="service"[\s\S]*?<\/section>/)?.[0];
     assert.ok(cvServices, "CV Service should render");
     for (const section of [services, cvServices]) {
+      assert.match(section, /<h3>Peer Review<\/h3>/);
+      assert.doesNotMatch(section, /Session Moderation|IIKI 2026/);
       assert.ok(
         section.includes(`href="${reviewerList}">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>`),
         "NeurIPS service should point to Jialin Tang in the official main reviewer list",
       );
-      const reviewers = [...section.matchAll(/<li>(Reviewer for [\s\S]*?)<\/li>/g)]
+      const reviews = [...section.matchAll(/<li>([\s\S]*?)<\/li>/g)]
         .map(([, row]) => row.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"));
-      assert.deepEqual(reviewers, [
+      assert.deepEqual(reviews, [
         "Reviewer for the Conference on Neural Information Processing Systems (NeurIPS) 2026.",
         "Reviewer for IEEE Internet of Things Magazine.",
         "Reviewer for International Journal of Digital Earth (IJDE).",
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
-        `Reviewer for the ${iiki} (IIKI 2024).`,
+        "Reviewer for the International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024).",
+        "Assisted an invited reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
       ]);
       assert.ok(section.includes('href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/"'));
-      const moderation = section.split("<h3>Session Moderation</h3>")[1];
-      assert.ok(moderation?.includes(
-        `Moderated a session on behalf of the designated chair at the <a href="${iiki2026}">${iiki} (IIKI 2026)</a>`,
-      ));
+      assert.ok(section.includes('href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"'));
     }
 
     const selectedSection = home.match(/<section id="research"[\s\S]*?<\/section>/)?.[0];

@@ -173,16 +173,14 @@ CONFERENCE_PAPERS = [
 
 IIKI = "International Conference on Identification, Information, and Knowledge in the Internet of Things"
 SERVICE = {
-    "Invited Reviewer": [
+    "Peer Review": [
         "Reviewer for the Conference on Neural Information Processing Systems "
         "(NeurIPS) 2026.",
         "Reviewer for IEEE Internet of Things Magazine.",
         "Reviewer for International Journal of Digital Earth (IJDE).",
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
         f"Reviewer for the {IIKI} (IIKI 2024).",
-    ],
-    "Session Moderation": [
-        f"Moderated a session on behalf of the designated chair at the {IIKI} (IIKI 2026).",
+        "Assisted an invited reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
     ],
 }
 
