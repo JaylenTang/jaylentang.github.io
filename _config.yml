@@ -15,7 +15,7 @@ description              : &description "AI researcher and Ph.D. student in Comp
 url                      : https://jaylentang.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "JaylenTang/jaylentang.github.io"
-asset_version            : "20261219-5"
+asset_version            : "20261219-6"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -35,7 +35,7 @@ author:
   arxiv            : # URL - Update with the correct link to your profile
   googlescholar    : "https://scholar.google.com/citations?user=tOytfmwAAAAJ&hl=en"
   impactstory      : # URL
-  orcid            : # URL
+  orcid            : "https://orcid.org/0009-0006-8813-0513"
   semantic         : # URL
   pubmed           : # URL
   researchgate     : # URL
@@ -144,6 +144,7 @@ social:
   name                   : "Jialin (Jaylen) Tang"
   links:
     - "https://scholar.google.com/citations?user=tOytfmwAAAAJ&hl=en"
+    - "https://orcid.org/0009-0006-8813-0513"
     - "https://www.linkedin.com/in/jtang0516/"
     - "https://github.com/jaylentang"
 

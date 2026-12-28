@@ -775,7 +775,6 @@ test("the rendered CV preserves a semantic heading hierarchy", () => {
     assert.deepEqual(headingText("h3"), [
       "Journal Articles",
       "Conference Papers",
-      "Peer Review",
     ]);
 
     const publicationTitleH4s = [

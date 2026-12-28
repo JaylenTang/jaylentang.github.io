@@ -173,18 +173,18 @@ CONFERENCE_PAPERS = [
 
 IIKI = "International Conference on Identification, Information, and Knowledge in the Internet of Things"
 TGRS_URL = "https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"
-SERVICE = {
-    "Peer Review": [
-        "Reviewer for the Conference on Neural Information Processing Systems "
-        "(NeurIPS) 2026.",
-        f"Reviewer for <link href='{TGRS_URL}'>"
-        "<i>IEEE Transactions on Geoscience and Remote Sensing</i> (TGRS)</link>.",
-        "Reviewer for IEEE Internet of Things Magazine.",
-        "Reviewer for International Journal of Digital Earth (IJDE).",
-        "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
-        f"Reviewer for the {IIKI} (IIKI 2024).",
-    ],
-}
+IOTM_URL = "https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"
+SERVICE = [
+    "Reviewer for the Conference on Neural Information Processing Systems "
+    "(NeurIPS) 2026.",
+    f"Reviewer for <link href='{TGRS_URL}'>"
+    "<i>IEEE Transactions on Geoscience and Remote Sensing</i> (TGRS)</link>.",
+    f"Reviewer for <link href='{IOTM_URL}'>"
+    "<i>IEEE Internet of Things Magazine</i> (IoTM)</link>.",
+    "Reviewer for International Journal of Digital Earth (IJDE).",
+    "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
+    f"Reviewer for the {IIKI} (IIKI 2024).",
+]
 
 
 class InvariantCanvas(Canvas):
@@ -367,16 +367,6 @@ def publication_rows(entries: Iterable[dict[str, str]]) -> list[KeepTogether]:
     return rows
 
 
-def service_rows() -> list[KeepTogether]:
-    rows = []
-    for role, items in SERVICE.items():
-        group = [Paragraph(f"<b>{role}</b>", STYLES["body"])]
-        for item in items:
-            group.extend([Spacer(1, 1.5), Paragraph(item, STYLES["body"])])
-        rows.append(KeepTogether([*group, Spacer(1, 5.4)]))
-    return rows
-
-
 def build_story() -> list:
     location = Paragraph("Irvine, CA", STYLES["contact"])
     contact = Paragraph(
@@ -421,7 +411,8 @@ def build_story() -> list:
     story.append(section_heading("Conference Papers"))
     story.extend(publication_rows(CONFERENCE_PAPERS))
     story.append(section_heading("Service"))
-    story.extend(service_rows())
+    for item in SERVICE:
+        story.extend([Paragraph(item, STYLES["body"]), Spacer(1, 1.5)])
     return story
 
 
@@ -505,9 +496,7 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
 
     service_text = extracted_text.partition("SERVICE")[2]
     expected = " ".join(
-        Paragraph(item, STYLES["body"]).getPlainText()
-        for role, items in SERVICE.items()
-        for item in [role, *items]
+        Paragraph(item, STYLES["body"]).getPlainText() for item in SERVICE
     )
     assert " ".join(service_text.split()) == expected, "Service list mismatch"
 
@@ -519,7 +508,7 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
     assert not any(uri and uri.lower().startswith("tel:") for uri in links)
     required_links = {"mailto:jialit7@uci.edu", "https://jaylentang.github.io/"}
     assert required_links.issubset(links), "Required contact links are not active"
-    assert TGRS_URL in links, "TGRS journal link is not active"
+    assert {TGRS_URL, IOTM_URL}.issubset(links), "Review journal links are not active"
     assert len(reader.pages) == 1, "Public CV must fit on one page"
 
     return len(reader.pages), extracted_text

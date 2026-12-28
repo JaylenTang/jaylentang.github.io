@@ -171,6 +171,9 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.match(intro, /<p class="v2-subtitle">Ph\.D\. Student at UC Irvine<\/p>/);
     assert.match(intro, /computer vision[\s\S]*multimodal AI/);
     assert.match(intro, /Computational Science/);
+    const orcid = "https://orcid.org/0009-0006-8813-0513";
+    assert.ok(intro.includes(`href="${orcid}"><i class="ai ai-orcid"`));
+    assert.ok(home.includes(`href="${orcid}" aria-label="ORCID"`));
     assert.match(home, /<meta property="og:description" content="AI researcher and Ph\.D\. student in Computational Science at UC Irvine/);
     for (const page of [publications, cv]) assert.ok(!page.includes(spectralScript));
     const sectionOrder = [...home.matchAll(/<section [^>]*\bid="([^"]+)"/g)].map(match => match[1]);
@@ -193,7 +196,9 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(invitation.includes(`Invited to serve as a reviewer for <a href="${reviewerList}">NeurIPS 2026</a>.`));
     assert.ok(invitation.includes(`href="/${reviewerLetter}">Reviewer letter (PDF)</a>`));
     assert.ok(existsSync(join(destination, reviewerLetter)), "reviewer letter should be published");
-    assert.match(recentNews, /datetime="2026-11-08"[\s\S]*?Invited to serve as a reviewer for[\s\S]*?IEEE Internet of Things Magazine/);
+    const iotm = '<a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em> (IoTM)</a>';
+    const iotmNews = recentNews.split("</article>").find(item => item.includes('datetime="2026-11-08"'));
+    assert.ok(iotmNews?.includes(`Invited to serve as a reviewer for ${iotm}.`));
     assert.match(recentNews, /datetime="2026-10-16"/);
     assert.doesNotMatch(newsSection, /IIKI 2026|TGRS/);
     assert.match(newsArchive, /datetime="2026-05-15"/);
@@ -205,7 +210,7 @@ test("rendered V2 routes separate preprints from published work", () => {
     const cvServices = cv.match(/<section [^>]*aria-labelledby="service"[\s\S]*?<\/section>/)?.[0];
     assert.ok(cvServices, "CV Service should render");
     for (const section of [services, cvServices]) {
-      assert.match(section, /<h3>Peer Review<\/h3>/);
+      assert.doesNotMatch(section, /<h3\b|Peer Review/);
       assert.doesNotMatch(section, /Session Moderation|IIKI 2026/);
       assert.ok(
         section.includes(`href="${reviewerList}">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>`),
@@ -216,12 +221,13 @@ test("rendered V2 routes separate preprints from published work", () => {
       assert.deepEqual(reviews, [
         "Reviewer for the Conference on Neural Information Processing Systems (NeurIPS) 2026.",
         "Reviewer for IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
-        "Reviewer for IEEE Internet of Things Magazine.",
+        "Reviewer for IEEE Internet of Things Magazine (IoTM).",
         "Reviewer for International Journal of Digital Earth (IJDE).",
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
         "Reviewer for the International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024).",
       ]);
       assert.ok(section.includes('href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/"'));
+      assert.ok(section.includes(`Reviewer for ${iotm}.`));
       assert.ok(section.includes('Reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.'));
     }
 

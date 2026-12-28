@@ -28,9 +28,12 @@ redirect_from:
           <span id="v2-email" aria-live="polite"></span>
         </span>
         <a href="https://scholar.google.com/citations?user=tOytfmwAAAAJ&amp;hl=en"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a>
-        <a href="https://github.com/jaylentang"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-        <a href="https://www.linkedin.com/in/jtang0516/"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
-        <a href="/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span></a>
+        <a href="{{ site.author.orcid | escape }}"><i class="ai ai-orcid" aria-hidden="true"></i><span>ORCID</span></a>
+        <span class="v2-profile-resources">
+          <a href="https://github.com/jaylentang"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+          <a href="https://www.linkedin.com/in/jtang0516/"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+          <a href="/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i><span>CV</span></a>
+        </span>
       </nav>
     </div>
     <button class="v2-motion" type="button" hidden aria-label="Pause animation" title="Pause animation">
@@ -76,17 +79,14 @@ redirect_from:
     <div class="v2-section-heading">
       <h2 id="v2-services-title">Services</h2>
     </div>
-    <div>
-      <h3>Peer Review</h3>
-      <ul>
-        <li>Reviewer for the <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>.</li>
-        <li>Reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.</li>
-        <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em></a>.</li>
-        <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
-        <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
-        <li>Reviewer for the <a href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024)</a>.</li>
-      </ul>
-    </div>
+    <ul>
+      <li>Reviewer for the <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer:~:text=Jialin%20Tang">Conference on Neural Information Processing Systems (NeurIPS) 2026</a>.</li>
+      <li>Reviewer for <a href="https://www.grss-ieee.org/publications/transactions-on-geoscience-remote-sensing/"><em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</a>.</li>
+      <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em> (IoTM)</a>.</li>
+      <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
+      <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
+      <li>Reviewer for the <a href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024)</a>.</li>
+    </ul>
   </section>
 
   {% include v2-social.html %}

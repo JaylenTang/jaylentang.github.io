@@ -125,6 +125,7 @@ test("homepage profile links pair labels with recognizable icons", () => {
   const page = read("_pages/home-v2.md");
   const expectedLinks = [
     ["ai ai-google-scholar", "Google Scholar"],
+    ["ai ai-orcid", "ORCID"],
     ["fab fa-linkedin", "LinkedIn"],
     ["fab fa-github", "GitHub"],
     ["fas fa-file-alt", "CV"],

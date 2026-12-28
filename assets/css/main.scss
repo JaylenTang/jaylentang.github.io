@@ -1073,6 +1073,13 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
   font-weight: 500;
 }
 
+.homepage-v2 .v2-profile-resources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: inherit;
+  justify-content: inherit;
+}
+
 .homepage-v2 .v2-email button {
   padding: 0;
   border: 0;
@@ -1585,20 +1592,13 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
   color: var(--v2-prose);
 }
 
-.homepage-v2 .v2-services h3 {
-  margin: 0 0 0.55rem;
-  color: var(--v2-text);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 .homepage-v2 .v2-services ul {
   padding-left: 1.25rem;
   margin: 0;
 }
 
-.homepage-v2 .v2-services li {
-  margin: 8px 0;
+.homepage-v2 .v2-services li + li {
+  margin-top: 8px;
 }
 
 .homepage-v2 .v2-services li::marker {
@@ -2250,6 +2250,17 @@ html[data-theme="light"] .homepage-v2 .v2-calligraphy {
 
   .homepage-v2 .v2-modal {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .homepage-v2 .v2-profile-links {
+    column-gap: 9px;
+  }
+
+  .homepage-v2 .v2-profile-links a,
+  .homepage-v2 .v2-email button {
+    gap: 5px;
   }
 }
 
