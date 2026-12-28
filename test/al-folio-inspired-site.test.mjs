@@ -199,7 +199,8 @@ test("rendered V2 routes separate preprints from published work", () => {
     const iiki2026 = "https://www.lait.fe.uni-lj.si/IIKI/";
     const sessionNews = recentNews.split("</article>").find(item => item.includes('datetime="2026-09-30"'));
     assert.ok(sessionNews?.includes("Sep 30, 2026</time>"));
-    assert.ok(sessionNews.includes(`Served as a session chair at <a href="${iiki2026}">IIKI 2026</a>.`));
+    assert.match(sessionNews, /At the session chair(?:'|&rsquo;|\u2019)s request, I moderated a session at/);
+    assert.ok(sessionNews.includes(`<a href="${iiki2026}">IIKI 2026</a>.`));
     assert.match(newsArchive, /datetime="2026-05-15"/);
     assert.match(newsArchive, /datetime="2025-08-14"/);
     assert.match(newsArchive, /<summary>/);
@@ -223,8 +224,10 @@ test("rendered V2 routes separate preprints from published work", () => {
         `Reviewer for the ${iiki} (IIKI 2024).`,
       ]);
       assert.ok(section.includes('href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/"'));
-      const chair = section.split("<h3>Session Chair</h3>")[1];
-      assert.ok(chair?.includes(`<a href="${iiki2026}">${iiki} (IIKI 2026)</a>`));
+      const moderation = section.split("<h3>Session Moderation</h3>")[1];
+      assert.ok(moderation?.includes(
+        `Moderated a session on behalf of the designated chair at the <a href="${iiki2026}">${iiki} (IIKI 2026)</a>`,
+      ));
     }
 
     const selectedSection = home.match(/<section id="research"[\s\S]*?<\/section>/)?.[0];

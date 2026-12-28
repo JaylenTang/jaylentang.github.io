@@ -79,8 +79,8 @@ redirect_from:
     <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
     <li>Reviewer for the <a href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024)</a>.</li>
   </ul>
-  <h3>Session Chair</h3>
+  <h3>Session Moderation</h3>
   <ul class="cv-v2-services">
-    <li><a href="https://www.lait.fe.uni-lj.si/IIKI/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2026)</a>.</li>
+    <li>Moderated a session on behalf of the designated chair at the <a href="https://www.lait.fe.uni-lj.si/IIKI/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2026)</a>.</li>
   </ul>
 </section>

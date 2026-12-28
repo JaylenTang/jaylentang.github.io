@@ -181,7 +181,9 @@ SERVICE = {
         "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
         f"Reviewer for the {IIKI} (IIKI 2024).",
     ],
-    "Session Chair": [f"{IIKI} (IIKI 2026)."],
+    "Session Moderation": [
+        f"Moderated a session on behalf of the designated chair at the {IIKI} (IIKI 2026).",
+    ],
 }
 
 
