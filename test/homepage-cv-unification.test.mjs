@@ -776,6 +776,7 @@ test("the rendered CV preserves a semantic heading hierarchy", () => {
       "Journal Articles",
       "Conference Papers",
       "Invited Reviewer",
+      "Session Chair",
     ]);
 
     const publicationTitleH4s = [

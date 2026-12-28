@@ -83,6 +83,11 @@ redirect_from:
         <li>Reviewer for <a href="https://www.comsoc.org/publications/magazines/ieee-internet-things-magazine"><em>IEEE Internet of Things Magazine</em></a>.</li>
         <li>Reviewer for <a href="https://www.tandfonline.com/journals/tjde20"><em>International Journal of Digital Earth</em> (IJDE)</a>.</li>
         <li>Reviewer for <a href="https://www.techscience.com/cmes/"><em>Computer Modeling in Engineering &amp; Sciences</em> (CMES)</a>.</li>
+        <li>Reviewer for the <a href="https://www.ihpc.se.ritsumei.ac.jp/iiki/iiki2024/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2024)</a>.</li>
+      </ul>
+      <h3>Session Chair</h3>
+      <ul>
+        <li><a href="https://www.lait.fe.uni-lj.si/IIKI/">International Conference on Identification, Information, and Knowledge in the Internet of Things (IIKI 2026)</a>.</li>
       </ul>
     </div>
   </section>

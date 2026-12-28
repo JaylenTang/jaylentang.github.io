@@ -171,15 +171,18 @@ CONFERENCE_PAPERS = [
     },
 ]
 
-SERVICE = [
-    (
+IIKI = "International Conference on Identification, Information, and Knowledge in the Internet of Things"
+SERVICE = {
+    "Invited Reviewer": [
         "Reviewer for the Conference on Neural Information Processing Systems "
-        "(NeurIPS) 2026."
-    ),
-    "Reviewer for IEEE Internet of Things Magazine.",
-    "Reviewer for International Journal of Digital Earth (IJDE).",
-    "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
-]
+        "(NeurIPS) 2026.",
+        "Reviewer for IEEE Internet of Things Magazine.",
+        "Reviewer for International Journal of Digital Earth (IJDE).",
+        "Reviewer for Computer Modeling in Engineering & Sciences (CMES).",
+        f"Reviewer for the {IIKI} (IIKI 2024).",
+    ],
+    "Session Chair": [f"{IIKI} (IIKI 2026)."],
+}
 
 
 class InvariantCanvas(Canvas):
@@ -364,8 +367,11 @@ def publication_rows(entries: Iterable[dict[str, str]]) -> list[KeepTogether]:
 
 def service_rows() -> list[KeepTogether]:
     rows = []
-    for item in SERVICE:
-        rows.append(KeepTogether([Paragraph(item, STYLES["body"]), Spacer(1, 1.5)]))
+    for role, items in SERVICE.items():
+        group = [Paragraph(f"<b>{role}</b>", STYLES["body"])]
+        for item in items:
+            group.extend([Spacer(1, 1.5), Paragraph(item, STYLES["body"])])
+        rows.append(KeepTogether([*group, Spacer(1, 5.4)]))
     return rows
 
 
@@ -413,8 +419,6 @@ def build_story() -> list:
     story.append(section_heading("Conference Papers"))
     story.extend(publication_rows(CONFERENCE_PAPERS))
     story.append(section_heading("Service"))
-    story.append(Paragraph("<b>Invited Reviewer</b>", STYLES["body"]))
-    story.append(Spacer(1, 1.5))
     story.extend(service_rows())
     return story
 
@@ -497,8 +501,9 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
     for fragment in required_fragments:
         assert fragment in extracted_text, f"Required content missing: {fragment}"
 
-    service_text = extracted_text.partition("Invited Reviewer")[2]
-    assert " ".join(service_text.split()) == " ".join(SERVICE), "Service list mismatch"
+    service_text = extracted_text.partition("SERVICE")[2]
+    expected = " ".join(" ".join([role, *items]) for role, items in SERVICE.items())
+    assert " ".join(service_text.split()) == expected, "Service list mismatch"
 
     links = {
         annotation.get_object().get("/A", {}).get("/URI")
