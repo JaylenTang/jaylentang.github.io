@@ -1,5 +1,8 @@
 <script>
   (function () {
+    var copyrightYear = document.querySelector("[data-copyright-year]");
+    if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
     var menuButton = document.querySelector(".v2-menu-toggle");
     var navigation = document.getElementById("v2-navigation");
 

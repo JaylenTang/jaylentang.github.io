@@ -520,14 +520,18 @@ test("the CV V2 layout uses the shared homepage shell", () => {
   );
 });
 
-test("the V2 footer derives its year without update copy", () => {
+test("the V2 footer uses the visitor's year with the build year as fallback", () => {
   const footer = readExpectedFile("_includes/v2-footer.html");
+  const script = readExpectedFile("_includes/v2-common-script.html");
   const yearPattern = /{{-?\s*site\.time\s*\|\s*date:\s*["']%Y["']\s*-?}}/;
 
+  assertMatches(footer, /<time data-copyright-year>/);
+  assertMatches(script, /document\.querySelector\("\[data-copyright-year\]"\)/);
+  assertMatches(script, /copyrightYear\.textContent = new Date\(\)\.getFullYear\(\)/);
   assertMatches(
     footer,
     yearPattern,
-    "V2 footer should derive its year from site.time",
+    "V2 footer should use site.time when JavaScript is disabled",
   );
   const visibleCopy = footer
     .replace(yearPattern, "YEAR")
