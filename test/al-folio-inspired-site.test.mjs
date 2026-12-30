@@ -239,11 +239,18 @@ test("rendered V2 routes separate preprints from published work", () => {
     assert.ok(preprintsSection, "preprints should render separately");
     assert.equal((selectedSection.match(/class="v2-publication"/g) || []).length, 3);
     assert.equal((preprintsSection.match(/class="v2-publication"/g) || []).length, 2);
-    for (const name of ["TRACE-Stain", "PRISM-MAP"]) {
+    for (const name of ["TRACE-Stain", "DART-Stain"]) {
       assert.ok(preprintsSection.includes(`<strong>${name}</strong>:`));
       assert.ok(!selectedSection.includes(name));
       assert.ok(!`${publications}\n${cv}`.includes(name));
+      const imageBase = `images/research-${name.toLowerCase()}`;
+      for (const path of [`${imageBase}.png`, `${imageBase}-thumb.webp`]) {
+        assert.ok(preprintsSection.includes(`/${path}`));
+        assert.ok(existsSync(join(destination, path)), `${path} should be published`);
+      }
     }
+    assert.ok(preprintsSection.includes("<strong>DART-Stain</strong>: Diffusion with Asymmetrically Routed Tokens for Unpaired Virtual Staining"));
+    assert.doesNotMatch(home, /PRISM-MAP/i);
     assert.equal((preprintsSection.match(/<strong>Jialin Tang<\/strong>/g) || []).length, 2);
     assert.equal((preprintsSection.match(/<em>Preprint<\/em>, 2026/g) || []).length, 2);
     assert.doesNotMatch(preprintsSection, /<a\b/);

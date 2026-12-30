@@ -15,7 +15,7 @@
   featured_thumbnail: "/images/research-trace-stain-thumb.webp"
   featured_image_alt: "TRACE-Stain architecture: correspondence, rendering, and expression refinement"
 
-- title: "PRISM-MAP: Pathology-Relevant Inversion with Semantic-Frequency Modulation and Morphology-Aligned Projection for Unpaired Virtual Staining"
+- title: "DART-Stain: Diffusion with Asymmetrically Routed Tokens for Unpaired Virtual Staining"
   publication_year: 2026
   venue_name: Preprint
   venue_short: Preprint
@@ -23,6 +23,6 @@
     - name: Jialin Tang
       self: true
     - name: Yu Bai
-  featured_image: "/images/research-prism-map.png"
-  featured_thumbnail: "/images/research-prism-map-thumb.webp"
-  featured_image_alt: "PRISM-MAP architecture: semantic adapters, frequency modulation, and morphology-aligned projection"
+  featured_image: "/images/research-dart-stain.png"
+  featured_thumbnail: "/images/research-dart-stain-thumb.webp"
+  featured_image_alt: "DART-Stain architecture: asymmetric token routing, prompt steering, and stain calibration"

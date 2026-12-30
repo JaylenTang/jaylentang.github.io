@@ -10,7 +10,7 @@ const researchImages = [
   "aso-regression",
   "ev-charging",
   "trace-stain",
-  "prism-map",
+  "dart-stain",
 ];
 
 async function generateSocialCard() {

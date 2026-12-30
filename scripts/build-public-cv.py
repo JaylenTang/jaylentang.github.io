@@ -127,13 +127,10 @@ CONFERENCE_PAPERS = [
     {
         "authors": "<b>J. Tang</b> and Y. Bai",
         "title": (
-            "PRISM-MAP: Pathology-Relevant Inversion with Semantic-Frequency "
-            "Modulation and Morphology-Aligned Projection for Unpaired Virtual Staining"
+            "DART-Stain: Diffusion with Asymmetrically Routed Tokens "
+            "for Unpaired Virtual Staining"
         ),
-        "venue": (
-            "submitted to the <i>AAAI Conference on Artificial Intelligence "
-            "(AAAI 2027)</i>"
-        ),
+        "venue": "<i>Preprint</i>, 2026",
     },
     {
         "authors": "<b>J. Tang</b> and Y. Bai",
@@ -480,8 +477,7 @@ def verify_pdf(output_path: Path = OUTPUT_PATH) -> tuple[int, str]:
         "npj Precision Oncology",
         "Identification of Dynamic Network Biomarkers",
         "Nature Machine Intelligence",
-        "PRISM-MAP",
-        "AAAI 2027",
+        "DART-Stain: Diffusion with Asymmetrically Routed Tokens",
         "MAS-LLaVA",
         "Boracay Island, Philippines",
         "1-6",
