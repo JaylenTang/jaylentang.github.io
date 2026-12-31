@@ -21,7 +21,7 @@ redirect_from:
     </figure>
     <div class="v2-about__copy">
       <p>My research in <strong>computer vision</strong> and <strong>multimodal AI</strong> spans hyperspectral image classification, video understanding, and virtual staining. I am particularly interested in <strong>vision-language models</strong> and <strong>diffusion models</strong>.</p>
-      <p>I am pursuing a Ph.D. in Computational Science at the University of California, Irvine, where I am advised by <a href="https://ics.uci.edu/people/weining-shen/">Prof. Weining Shen</a>. I received my M.S. in Computer Science from California State University, Fullerton in 2026.</p>
+      <p>I am pursuing a Ph.D. in Computational Science at the University of California, Irvine, advised by <a href="https://ecsicl.github.io/team/">Prof. Yu Bai</a> and co-advised by <a href="https://ics.uci.edu/people/weining-shen/">Prof. Weining Shen</a> and <a href="https://smile.sdsu.edu/biography.html">Prof. Junfei Xie</a>. I received my M.S. in Computer Science from California State University, Fullerton in 2026.</p>
       <nav class="v2-profile-links" aria-label="Profile links">
         <span class="v2-email">
           <button type="button" data-v2-email aria-label="Reveal email address" title="Reveal email address"><i class="fas fa-envelope" aria-hidden="true"></i>Email</button>
